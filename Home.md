@@ -6,10 +6,10 @@ MyFox is a toolkit for installing and maintaining the official Firefox with
 - [[Installation]]
 - [[Commands]]
 - [[Updating]]
-- [[The firefox command|The-firefox-command]]
+- [The firefox command](The-firefox-command)
 - [[Uninstalling]]
-- [[Files and directories|Files-and-directories]]
-- [[Integration with about:myfox|Integration-with-about-myfox]]
+- [Files and directories](Files-and-directories)
+- [Integration with about:myfox](Integration-with-about-myfox)
 - [[Development]]
 
 [Русский](Главная)

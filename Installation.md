@@ -36,7 +36,7 @@ parameters and the command with `-y` are printed, exit code 1.
 |---|---|
 | `--gui` | the form in a graphical window |
 | `-y`, `--yes` | no questions, the defaults |
-| `--firefox-command` | turn on the [[firefox command|The-firefox-command]] |
+| `--firefox-command` | turn on the [firefox command](The-firefox-command) |
 | `--dry-run` | show the form and the install stages without installing anything |
 
 ## Install parameters

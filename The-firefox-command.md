@@ -34,4 +34,4 @@ terminal may need `hash -r`.
 
 ## For programs
 
-`--json`: no questions, the result as JSON; see [[Integration with about:myfox|Integration-with-about-myfox]].
+`--json`: no questions, the result as JSON; see [Integration with about:myfox](Integration-with-about-myfox).
