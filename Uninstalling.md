@@ -10,7 +10,7 @@ Doesn't run while Firefox is running.
 
 - Firefox;
 - the shortcut;
-- the `firefox` command, if on; the previous `firefox` is put back;
+- the `firefox` shell command, if on; the previous `firefox` is put back;
 - the `myfox` command;
 - `~/.local/share/myfox` and `~/.local/state/myfox`.
 

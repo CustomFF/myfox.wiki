@@ -5,7 +5,7 @@
 | `myfox refresh [--force]` | [update](Updating) the tweaks, the themes, the bookmarklet styling and MyFox |
 | `myfox reinstall` | download Firefox again and re-apply the tweaks |
 | `myfox uninstall [--remove-profile]` | [uninstall](Uninstalling) MyFox |
-| `myfox command [on\|off] [--keep-backup] [--json]` | the [firefox command](The-firefox-command) |
+| `myfox command [on\|off] [--keep-backup] [--json]` | the [firefox shell command](The-firefox-shell-command) |
 | `myfox help` | the list of commands |
 | `myfox --version` | the MyFox version |
 

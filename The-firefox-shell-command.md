@@ -1,4 +1,4 @@
-The `firefox` command can start the Firefox installed by MyFox. It is off by default.
+The `firefox` shell command can start the Firefox installed by MyFox. It is off by default.
 
 ```bash
 myfox command               # the state

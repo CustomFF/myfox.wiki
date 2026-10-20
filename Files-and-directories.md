@@ -5,7 +5,7 @@
 | `~/.local/share/myfox/dearpygui/` | the GUI library |
 | `~/.local/share/myfox/firefox/` | Firefox (the default folder) |
 | `~/.local/bin/myfox` | the `myfox` command |
-| `~/.local/bin/firefox` | the [firefox command](The-firefox-command), if on |
+| `~/.local/bin/firefox` | the [firefox shell command](The-firefox-shell-command), if on |
 | `~/.local/bin/firefox.myfox-backup` | the previous `firefox` the command replaced |
 | `~/.local/share/applications/firefox-myfox.desktop` | the "Firefox" shortcut |
 | `~/.local/state/myfox/state.json` | the install parameters and component versions |
@@ -14,7 +14,7 @@
 
 | File | Purpose |
 |---|---|
-| `firefox-myfox` | starts Firefox; the shortcut, `myfox browser` and the `firefox` command call it |
+| `firefox-myfox` | starts Firefox; the shortcut, `myfox browser` and the `firefox` shell command call it |
 | `myfox.json` | information for the tweaks, see [Integration with about:myfox](Integration-with-about-myfox) |
 | `defaults/pref/autoconfig.js`, `myfox.cfg`, `myfox/*.js` | the tweaks |
 

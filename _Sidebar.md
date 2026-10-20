@@ -4,7 +4,7 @@
 - [[Installation]]
 - [[Commands]]
 - [[Updating]]
-- [The firefox command](The-firefox-command)
+- [The firefox shell command](The-firefox-shell-command)
 - [[Uninstalling]]
 - [Files and directories](Files-and-directories)
 - [Integration with about:myfox](Integration-with-about-myfox)
@@ -16,7 +16,7 @@
 - [[Установка]]
 - [[Команды]]
 - [[Обновление]]
-- [Команда firefox](Команда-firefox)
+- [Команда оболочки firefox](Команда-оболочки-firefox)
 - [[Удаление]]
 - [Файлы и каталоги](Файлы-и-каталоги)
 - [Интеграция с about:myfox](Интеграция-с-about-myfox)

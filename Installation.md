@@ -36,7 +36,7 @@ parameters and the command with `-y` are printed, exit code 1.
 |---|---|
 | `--gui` | the form in a graphical window |
 | `-y`, `--yes` | no questions, the defaults |
-| `--firefox-command` | turn on the [firefox command](The-firefox-command) |
+| `--firefox-command` | turn on the [firefox shell command](The-firefox-shell-command) |
 | `--dry-run` | show the form and the install stages without installing anything |
 
 ## Install parameters
@@ -63,7 +63,7 @@ parameters and the command with `-y` are printed, exit code 1.
      `plasma-browser-integration` package, the command to install it is printed at the end.
 4. The `myfox` command in `~/.local/bin` (the directory must be in `PATH`).
 5. The "Firefox" shortcut in the application menu.
-6. The `firefox` command, if chosen.
+6. The `firefox` shell command, if chosen.
 
 The tweaks apply only in the MyFox profile. A system-wide Firefox is not affected.
 
