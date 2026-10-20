@@ -6,7 +6,7 @@ myfox command on            # включить
 myfox command off           # выключить
 ```
 
-Включить при установке: отметка «Команда firefox» в форме или флаг `--firefox-command`.
+Включить при установке: отметка «Интеграция с оболочкой» в форме или флаг `--firefox-command`.
 
 `~/.local/bin/firefox` — ссылка на `<каталог установки>/firefox-myfox`.
 

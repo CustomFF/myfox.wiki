@@ -49,7 +49,7 @@ parameters and the command with `-y` are printed, exit code 1.
 | MyFox tweaks | yes | |
 | Theme | dark | dark or light; only with the tweaks |
 | Firefox language | from `$LANG` | |
-| firefox command | no | |
+| Shell integration | no | |
 
 ## What gets installed
 
