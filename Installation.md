@@ -49,7 +49,7 @@ parameters and the command with `-y` are printed, exit code 1.
 | MyFox tweaks | yes | |
 | Theme | dark | dark or light; only with the tweaks |
 | Firefox language | from `$LANG` | |
-| Shell integration | no | |
+| Shell command | no | |
 
 ## What gets installed
 
@@ -66,6 +66,15 @@ parameters and the command with `-y` are printed, exit code 1.
 6. The `firefox` shell command, if chosen.
 
 The tweaks apply only in the MyFox profile. A system-wide Firefox is not affected.
+
+## Cancelling
+
+The install can be stopped at any point: the Cancel button, Esc or Ctrl+C in the terminal, closing
+the window in the graphical mode, Ctrl+C in the automatic mode, closing the terminal. Everything
+the install has created is removed; what existed before it stays.
+
+While the network doesn't answer, the progress line shows for how many seconds. After 20 seconds
+without an answer the install stops with an error and removes what it has created.
 
 ## Running it again
 

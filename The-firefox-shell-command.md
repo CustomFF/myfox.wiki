@@ -6,7 +6,7 @@ myfox command on            # turn it on
 myfox command off           # turn it off
 ```
 
-To turn it on at install: the "Shell integration" checkbox in the form or the `--firefox-command` flag.
+To turn it on at install: the "Shell command" checkbox in the form or the `--firefox-command` flag.
 
 `~/.local/bin/firefox` is a link to `<install folder>/firefox-myfox`.
 

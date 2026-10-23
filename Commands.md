@@ -33,4 +33,5 @@ printed, with the command to run with `-y`; exit code 1.
 ## Reinstalling
 
 `myfox reinstall` replaces Firefox only once the new copy is fully downloaded, and applies the
-tweaks again. The profile is not changed.
+tweaks again. The profile is not changed. Until the replacement the reinstall can be cancelled
+(Cancel, Esc, closing the window, Ctrl+C with `-y`); the current Firefox then stays.
