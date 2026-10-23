@@ -37,6 +37,7 @@ parameters and the command with `-y` are printed, exit code 1.
 | `--gui` | the form in a graphical window |
 | `-y`, `--yes` | no questions, the defaults |
 | `--firefox-command` | turn on the [firefox shell command](The-firefox-shell-command) |
+| `--no-doh` | keep the tweaks from turning on DNS over HTTPS in the new profile |
 | `--dry-run` | show the form and the install stages without installing anything |
 
 ## Install parameters
@@ -48,6 +49,7 @@ parameters and the command with `-y` are printed, exit code 1.
 | Channel | stable | stable or beta |
 | MyFox tweaks | yes | |
 | Theme | dark | dark or light; only with the tweaks |
+| DNS over HTTPS | yes | the tweaks turn it on (Cloudflare) at the profile's first start; only with the tweaks |
 | Firefox language | from `$LANG` | |
 | Shell command | no | |
 
