@@ -29,7 +29,8 @@ printed, with the command to run with `-y`; exit code 1.
 
 ## Restrictions
 
-`reinstall` and `uninstall` don't run while Firefox is running.
+`reinstall` and `uninstall` don't run while Firefox is running; for `profile`, see
+[Profiles](Profiles#restrictions).
 
 ## Reinstalling
 
