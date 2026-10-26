@@ -4,14 +4,15 @@
 | `myfox browser --myfox-restart` | restart Firefox, restoring windows and tabs; if it isn't running, start it |
 | `myfox refresh [--force]` | [update](Updating) the tweaks, the themes, the bookmarklet styling and MyFox |
 | `myfox reinstall` | download Firefox again and re-apply the tweaks |
-| `myfox uninstall [--remove-profile]` | [uninstall](Uninstalling) MyFox |
+| `myfox uninstall [--remove-profile] [--no-restore-sync]` | [uninstall](Uninstalling) MyFox |
 | `myfox command [on\|off] [--keep-backup] [--json]` | the [firefox shell command](The-firefox-shell-command) |
+| `myfox profile list\|new\|import\|apply\|use\|remove` | [profiles](Profiles): list, create, import, apply the tweaks, switch, delete |
 | `myfox help` | the list of commands |
 | `myfox --version` | the MyFox version |
 
 ## Common flags
 
-For `refresh`, `reinstall`, `uninstall`, `command`:
+For `refresh`, `reinstall`, `uninstall`, `command`, `profile` (except `list`):
 
 | Flag | Action |
 |---|---|

@@ -1,0 +1,56 @@
+MyFox can use several profiles, take a profile over from another Firefox and switch between them.
+
+## Which profiles
+
+- **MyFox profiles**: those with the tweaks (marked with a `.myfox` file). `myfox refresh` and
+  `myfox reinstall` update the tweaks in all of them.
+- **Related to MyFox**: MyFox profiles, profiles made with `firefox -p` in MyFox's Firefox, and
+  profiles never opened. MyFox can use them as they are.
+- **Other Firefoxes' profiles** (the system one, snap, flatpak): MyFox never uses them as they are,
+  only copies them (import). The original stays as it was.
+
+## Commands
+
+| Command | Action |
+|---|---|
+| `myfox profile list [--all] [--json]` | the profiles related to MyFox; `--all` also other Firefoxes' ones; `--json` for programs |
+| `myfox profile new [--use]` | a new empty profile with the tweaks |
+| `myfox profile import <ID\|folder> [--sync none\|copy\|move] [--allow-downgrade] [--use]` | copy another Firefox's profile into a new MyFox profile |
+| `myfox profile apply <ID>` | apply the tweaks to a related profile |
+| `myfox profile use <ID>` | which profile MyFox's Firefox opens |
+| `myfox profile remove <ID> [--no-restore-sync]` | delete a profile MyFox created (not the one in use) |
+
+`--use`: MyFox's Firefox opens the new profile from now on. `--gui` and `-y` work as for the other
+[commands](Commands).
+
+The ID is the first column of `myfox profile list`: the profile's folder name, with `snap:` or
+`flatpak:` in front for those Firefoxes. A profile's name works too if no other profile has it.
+Without an ID, the command asks which profile (with `-y` or without a terminal, it prints the list).
+
+## Restrictions
+
+- Commands that change the profile list (`new`, `import`, `use`, `remove`) wait until MyFox's
+  Firefox is closed.
+- `apply`, `remove` and the profile being imported must not be open in any Firefox.
+
+## Importing
+
+The copy takes everything (bookmarks, history, passwords, extensions, settings) except caches,
+locks and `chrome/`: the tweaks bring their own. Its name is «<the original's name> (MyFox)».
+
+The Firefox account:
+
+| `--sync` | In the copy | In the original |
+|---|---|---|
+| `none` (default) | not signed in | stays signed in |
+| `copy` | signed in | stays signed in; Sync sees the two as one device |
+| `move` | signed in | signed out; the account files are kept next to themselves as `*.myfox-backup` |
+
+An account moved this way goes back to the original when the copy is deleted (`myfox profile
+remove`) or MyFox is [uninstalled](Uninstalling).
+
+A profile last opened by a newer Firefox may not work right in an older one: the import then needs
+a confirmation (`--allow-downgrade`).
+
+Importing on install: the «Profile» field of the install form or the `--import`, `--sync`,
+`--allow-downgrade` flags (see [Installation](Installation)).

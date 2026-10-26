@@ -21,7 +21,8 @@ The profile (bookmarks, history, passwords) stays on disk by default; the next M
 it in the "Profile" field.
 
 To delete the profile: the "Also delete the profile" checkbox in the dialog or the
-`--remove-profile` flag. Only a profile created by MyFox is deleted.
+`--remove-profile` flag. With several [MyFox profiles](Profiles) it applies to all of them; only
+profiles created by MyFox are deleted.
 
 ## The Firefox account of an imported profile
 

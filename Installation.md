@@ -38,6 +38,9 @@ parameters and the command with `-y` are printed, exit code 1.
 | `-y`, `--yes` | no questions, the defaults |
 | `--firefox-command` | turn on the [firefox shell command](The-firefox-shell-command) |
 | `--no-doh` | keep the tweaks from turning on DNS over HTTPS in the new profile |
+| `--import <ID\|name\|folder>` | copy another Firefox's profile into the new MyFox profile (see [Profiles](Profiles)) |
+| `--sync none\|copy\|move` | with `--import`: the Firefox account stays in the original (default), is copied, or moves into the copy |
+| `--allow-downgrade` | with `--import`: go on with a profile a newer Firefox last opened, at your own risk |
 | `--dry-run` | show the form and the install stages without installing anything |
 
 ## Install parameters
@@ -45,7 +48,8 @@ parameters and the command with `-y` are printed, exit code 1.
 | Field | Default | Note |
 |---|---|---|
 | Folder | `~/.local/share/myfox/firefox` | |
-| Profile | new | only if MyFox profiles already exist |
+| Profile | new | a profile related to MyFox, used as it is; «Import: …» another Firefox's profile; «Import from a folder…» |
+| Sync | leave in the old profile | only when importing a profile signed in to a Firefox account |
 | Channel | stable | stable or beta |
 | MyFox tweaks | yes | |
 | Theme | dark | dark or light; only with the tweaks |
@@ -56,7 +60,7 @@ parameters and the command with `-y` are printed, exit code 1.
 ## What gets installed
 
 1. Firefox, into the chosen folder.
-2. The profile: the chosen one or a new `myfox-N`.
+2. The profile: the chosen one or a new `myfox-N`; when importing, a copy of the other Firefox's profile.
 3. With the tweaks on:
    - the tweaks;
    - the themes, dark and light;
