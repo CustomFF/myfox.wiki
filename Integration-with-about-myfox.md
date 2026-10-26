@@ -9,7 +9,7 @@ running its commands.
 {
     "launcher": "/home/user/.local/share/myfox/bin/myfox",
     "version": "1.1.20",
-    "features": ["command", "command-backup"]
+    "features": ["command", "command-backup", "profiles"]
 }
 ```
 
@@ -23,6 +23,7 @@ running its commands.
 |---|---|
 | `command` | `myfox command [on\|off] --json` |
 | `command-backup` | the `backup` field and the `--keep-backup` flag |
+| `profiles` | `myfox profile list --json` and `myfox profile apply <ID> --json` |
 
 The file is updated on install, reinstall and every `myfox refresh`. If the tweaks were installed
 without MyFox, there is no such file.
@@ -50,3 +51,37 @@ Asks nothing. Prints one line of JSON, exit code 0:
 | `notes` | warnings in the user's language |
 
 On an error, including when MyFox is not installed: `{"error": "…"}`, exit code 1.
+
+## myfox profile list --json
+
+```bash
+myfox profile list --json        # profiles related to MyFox
+myfox profile list --all --json  # also other Firefoxes' ones
+```
+
+Asks nothing. Prints one line of JSON, an array of profiles, exit code 0:
+
+| Field | Value |
+|---|---|
+| `id` | the ID the `myfox profile` commands take |
+| `name` | the name in Firefox's profile list |
+| `path` | the profile's folder |
+| `store` | `myfox` (the profile folder MyFox's Firefox uses), `snap` or `flatpak` |
+| `owner` | `myfox` (has the tweaks), `ours` (made with `firefox -p` in MyFox's Firefox), `unused` (never opened) or `foreign` (another Firefox's, can only be imported) |
+| `tweaks` | whether it has the tweaks |
+| `used` | whether MyFox's Firefox opens it by default |
+| `open` | whether a Firefox has it open now |
+| `created` | whether MyFox created it |
+| `last_used` | when a Firefox last opened it (UTC, `2026-10-26T18:23:52Z`), or `null` |
+| `last_version` | the Firefox version that last opened it, or `null` |
+| `imported_from` | the original's folder for an imported profile, or `null` |
+
+On an error: `{"error": "…"}`, exit code 1.
+
+## myfox profile apply <ID> --json
+
+Applies the tweaks to a profile related to MyFox. Asks nothing; the profile must not be open.
+Prints `{"ok": true, "id": "…"}`, exit code 0, or `{"error": "…"}`, exit code 1.
+
+Switching, creating, importing and deleting profiles change Firefox's profile list, which MyFox's
+Firefox rewrites when it exits: they only run with it closed (see [Profiles](Profiles)).

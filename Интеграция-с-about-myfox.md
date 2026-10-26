@@ -9,7 +9,7 @@
 {
     "launcher": "/home/user/.local/share/myfox/bin/myfox",
     "version": "1.1.20",
-    "features": ["command", "command-backup"]
+    "features": ["command", "command-backup", "profiles"]
 }
 ```
 
@@ -23,6 +23,7 @@
 |---|---|
 | `command` | `myfox command [on\|off] --json` |
 | `command-backup` | поле `backup` и флаг `--keep-backup` |
+| `profiles` | `myfox profile list --json` и `myfox profile apply <ID> --json` |
 
 Файл обновляется при установке, переустановке и каждом `myfox refresh`. Если твики установлены без
 MyFox, файла нет.
@@ -50,3 +51,37 @@ myfox command off --keep-backup --json
 | `notes` | предупреждения на языке пользователя |
 
 При ошибке, в том числе если MyFox не установлен: `{"error": "…"}`, код выхода 1.
+
+## myfox profile list --json
+
+```bash
+myfox profile list --json        # профили, связанные с MyFox
+myfox profile list --all --json  # и профили других Firefox
+```
+
+Ничего не спрашивает. Печатает одну строку JSON — массив профилей, код выхода 0:
+
+| Поле | Значение |
+|---|---|
+| `id` | ID, который принимают команды `myfox profile` |
+| `name` | имя в списке профилей Firefox |
+| `path` | каталог профиля |
+| `store` | `myfox` (каталог профилей Firefox MyFox), `snap` или `flatpak` |
+| `owner` | `myfox` (с твиками), `ours` (сделан через `firefox -p` в Firefox MyFox), `unused` (ни разу не открывался) или `foreign` (другого Firefox, только импорт) |
+| `tweaks` | есть ли твики |
+| `used` | открывает ли его Firefox MyFox по умолчанию |
+| `open` | открыт ли он сейчас в каком-то Firefox |
+| `created` | создан ли он MyFox |
+| `last_used` | когда его последний раз открывал Firefox (UTC, `2026-10-26T18:23:52Z`) или `null` |
+| `last_version` | версия Firefox, открывавшего его последним, или `null` |
+| `imported_from` | у импортированного — каталог исходного, иначе `null` |
+
+При ошибке: `{"error": "…"}`, код выхода 1.
+
+## myfox profile apply <ID> --json
+
+Применяет твики к профилю, связанному с MyFox. Ничего не спрашивает; профиль не должен быть открыт.
+Печатает `{"ok": true, "id": "…"}`, код выхода 0, или `{"error": "…"}`, код выхода 1.
+
+Переключение, создание, импорт и удаление профилей меняют список профилей Firefox, который Firefox
+MyFox перезаписывает при выходе: они выполняются только при закрытом Firefox (см. [Профили](Профили)).
