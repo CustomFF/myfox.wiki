@@ -9,7 +9,7 @@ running its commands.
 {
     "launcher": "/home/user/.local/share/myfox/bin/myfox",
     "version": "1.1.20",
-    "features": ["command", "command-backup", "profiles"]
+    "features": ["command", "command-backup", "profiles", "update"]
 }
 ```
 
@@ -24,6 +24,7 @@ running its commands.
 | `command` | `myfox command [on\|off] --json` |
 | `command-backup` | the `backup` field and the `--keep-backup` flag |
 | `profiles` | `myfox profile list --json` and `myfox profile apply <ID> --json` |
+| `update` | `myfox refresh --json` |
 
 The file is updated on install, reinstall and every `myfox refresh`. If the tweaks were installed
 without MyFox, there is no such file.
@@ -85,3 +86,23 @@ Prints `{"ok": true, "id": "…"}`, exit code 0, or `{"error": "…"}`, exit cod
 
 Switching, creating, importing and deleting profiles change Firefox's profile list, which MyFox's
 Firefox rewrites when it exits: they only run with it closed (see [Profiles](Profiles)).
+
+## myfox refresh --json
+
+Installs the available updates: the tweaks (into the install and every MyFox profile), the themes,
+the bookmarklet styling and MyFox itself; `--force` downloads everything again. Firefox updates
+itself and is not touched. Asks nothing and runs with Firefox open. Prints one line, exit code 0:
+
+```json
+{"ok": true, "updated": [{"track": "tweaks", "from": "159.10", "to": "160.0"}], "restart": true}
+```
+
+| Field | Value |
+|---|---|
+| `updated` | what was updated: `track` is `tweaks`, `themes`, `bookmarklets` or `core`; `from` (`null` if there was none) and `to` as MyFox shows them (`160.0`, `1.2.2`; the themes and bookmarklets as a date, `2026-10-12 08:16`); empty if nothing was new |
+| `restart` | `true` if something other than MyFox itself was updated: Firefox reads it when it starts. MyFox doesn't restart Firefox |
+
+On an error: `{"error": "…"}`, exit code 1.
+
+What's new is at `https://github.com/CustomFF/myfox/releases/latest/download/changelog.json` (MyFox)
+and `https://github.com/CustomFF/myfox-tweaks/releases/latest/download/changelog.json` (the tweaks).

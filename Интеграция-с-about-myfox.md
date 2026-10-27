@@ -9,7 +9,7 @@
 {
     "launcher": "/home/user/.local/share/myfox/bin/myfox",
     "version": "1.1.20",
-    "features": ["command", "command-backup", "profiles"]
+    "features": ["command", "command-backup", "profiles", "update"]
 }
 ```
 
@@ -24,6 +24,7 @@
 | `command` | `myfox command [on\|off] --json` |
 | `command-backup` | поле `backup` и флаг `--keep-backup` |
 | `profiles` | `myfox profile list --json` и `myfox profile apply <ID> --json` |
+| `update` | `myfox refresh --json` |
 
 Файл обновляется при установке, переустановке и каждом `myfox refresh`. Если твики установлены без
 MyFox, файла нет.
@@ -85,3 +86,23 @@ myfox profile list --all --json  # и профили других Firefox
 
 Переключение, создание, импорт и удаление профилей меняют список профилей Firefox, который Firefox
 MyFox перезаписывает при выходе: они выполняются только при закрытом Firefox (см. [Профили](Профили)).
+
+## myfox refresh --json
+
+Устанавливает доступные обновления: твики (в установку и все профили MyFox), темы, оформление
+букмарклетов и сам MyFox; `--force` скачивает всё заново. Firefox обновляется сам, его команда не
+трогает. Ничего не спрашивает и работает при открытом Firefox. Печатает одну строку, код выхода 0:
+
+```json
+{"ok": true, "updated": [{"track": "tweaks", "from": "159.10", "to": "160.0"}], "restart": true}
+```
+
+| Поле | Значение |
+|---|---|
+| `updated` | что обновилось: `track` — `tweaks`, `themes`, `bookmarklets` или `core`; `from` (`null`, если не было) и `to` — как их показывает MyFox (`160.0`, `1.2.2`; темы и букмарклеты — датой, `2026-10-12 08:16`); пустой, если нового нет |
+| `restart` | `true`, если обновилось что-то кроме самого MyFox: это Firefox читает при запуске. MyFox Firefox не перезапускает |
+
+При ошибке: `{"error": "…"}`, код выхода 1.
+
+Что нового — в `https://github.com/CustomFF/myfox/releases/latest/download/changelog.json` (MyFox)
+и `https://github.com/CustomFF/myfox-tweaks/releases/latest/download/changelog.json` (твики).
