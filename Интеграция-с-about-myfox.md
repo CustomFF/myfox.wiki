@@ -9,7 +9,7 @@
 {
     "launcher": "/home/user/.local/share/myfox/bin/myfox",
     "version": "1.1.20",
-    "features": ["command", "command-backup", "profiles", "update", "profiles-import"]
+    "features": ["command", "command-backup", "profiles", "update", "profiles-import", "update-check"]
 }
 ```
 
@@ -26,6 +26,7 @@
 | `profiles` | `myfox profile list --json` и `myfox profile apply <ID> --json` |
 | `update` | `myfox refresh --json` |
 | `profiles-import` | `myfox profile import … --relaunch` и `myfox profile use <ID> --relaunch` |
+| `update-check` | `myfox refresh --check --json` и `<install>/myfox-updates.json` |
 
 Файл обновляется при установке, переустановке и каждом `myfox refresh`. Если твики установлены без
 MyFox, файла нет.
@@ -128,3 +129,22 @@ MyFox (`firefox-myfox --profile <папка> --myfox-quit`, сессия сох�
 
 Что нового — в `https://github.com/CustomFF/myfox/releases/latest/download/changelog.json` (MyFox)
 и `https://github.com/CustomFF/myfox-tweaks/releases/latest/download/changelog.json` (твики).
+
+## myfox refresh --check --json
+
+Говорит, что принесло бы обновление, ничего не устанавливая; нужен `update-check` в `features`.
+Печатает одну строку, код выхода 0:
+
+```json
+{"checked": "2026-10-28T13:46:36Z", "updates": [{"track": "core", "from": "1.2.3", "to": "1.2.4", "changes": ["…"]}]}
+```
+
+| Поле | Значение |
+|---|---|
+| `checked` | когда, в UTC |
+| `updates` | что нового: `track`, `from` и `to` — как в `refresh --json`; `changes` — строки списка изменений между ними (может быть пустым) |
+
+Тот же ответ хранится в `<install>/myfox-updates.json` (рядом с `myfox.json`), чтобы страница могла
+показать его снова без сети. `myfox refresh` убирает из него то, что установил. Запись о том, что
+уже установлено другим путём, может остаться: сравнивайте `to` с установленной версией. При ошибке:
+`{"error": "…"}`, код выхода 1, сохранённая проверка остаётся.

@@ -9,7 +9,7 @@ running its commands.
 {
     "launcher": "/home/user/.local/share/myfox/bin/myfox",
     "version": "1.1.20",
-    "features": ["command", "command-backup", "profiles", "update", "profiles-import"]
+    "features": ["command", "command-backup", "profiles", "update", "profiles-import", "update-check"]
 }
 ```
 
@@ -26,6 +26,7 @@ running its commands.
 | `profiles` | `myfox profile list --json` and `myfox profile apply <ID> --json` |
 | `update` | `myfox refresh --json` |
 | `profiles-import` | `myfox profile import … --relaunch` and `myfox profile use <ID> --relaunch` |
+| `update-check` | `myfox refresh --check --json` and `<install>/myfox-updates.json` |
 
 The file is updated on install, reinstall and every `myfox refresh`. If the tweaks were installed
 without MyFox, there is no such file.
@@ -128,3 +129,22 @@ On an error: `{"error": "…"}`, exit code 1.
 
 What's new is at `https://github.com/CustomFF/myfox/releases/latest/download/changelog.json` (MyFox)
 and `https://github.com/CustomFF/myfox-tweaks/releases/latest/download/changelog.json` (the tweaks).
+
+## myfox refresh --check --json
+
+Says what an update would bring, installing nothing; needs `update-check` in `features`. Prints one
+line, exit code 0:
+
+```json
+{"checked": "2026-10-28T13:46:36Z", "updates": [{"track": "core", "from": "1.2.3", "to": "1.2.4", "changes": ["…"]}]}
+```
+
+| Field | Value |
+|---|---|
+| `checked` | when, in UTC |
+| `updates` | what's new: `track`, `from` and `to` as in `refresh --json`; `changes`, the changelog lines between them (may be empty) |
+
+The same answer is kept in `<install>/myfox-updates.json` (next to `myfox.json`), so the page can
+show it again without the network. `myfox refresh` takes out of it what it installed. An entry the
+install already has (updated some other way) can still be there: compare `to` with the installed
+version. On an error: `{"error": "…"}`, exit code 1, and the saved check stays.
