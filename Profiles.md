@@ -7,7 +7,7 @@ MyFox can use several profiles, take a profile over from another Firefox and swi
 - **Related to MyFox**: MyFox profiles, profiles made with `firefox -p` in MyFox's Firefox, and
   profiles never opened. MyFox can use them as they are.
 - **Other Firefoxes' profiles** (the system one, snap, flatpak): MyFox never uses them as they are,
-  only copies them (import). The original stays as it was.
+  only imports them: copies (the original stays as it was) or moves them.
 
 ## Commands
 
@@ -15,12 +15,12 @@ MyFox can use several profiles, take a profile over from another Firefox and swi
 |---|---|
 | `myfox profile list [--all] [--json]` | the profiles related to MyFox; `--all` also other Firefoxes' ones; `--json` for programs |
 | `myfox profile new [--use]` | a new empty profile with the tweaks |
-| `myfox profile import <ID\|folder> [--sync none\|copy\|move] [--allow-downgrade] [--use]` | copy another Firefox's profile into a new MyFox profile |
+| `myfox profile import <ID\|folder> [--move] [--sync none\|copy\|move] [--name NAME] [--allow-downgrade] [--use] [--open]` | copy or move another Firefox's profile into a new MyFox profile |
 | `myfox profile apply <ID>` | apply the tweaks to a related profile |
 | `myfox profile use <ID>` | which profile MyFox's Firefox opens |
 | `myfox profile remove <ID> [--no-restore-sync]` | delete a profile MyFox created (not the one in use) |
 
-`--use`: MyFox's Firefox opens the new profile from now on. `--gui` and `-y` work as for the other
+`--use`: MyFox's Firefox opens the new profile from now on. `--open`: open the imported profile once done. `--gui` and `-y` work as for the other
 [commands](Commands).
 
 The ID is the first column of `myfox profile list`: the profile's folder name, with `snap:` or
@@ -36,9 +36,18 @@ Without an ID, the command asks which profile (with `-y` or without a terminal, 
 ## Importing
 
 The copy takes everything (bookmarks, history, passwords, extensions, settings) except caches,
-locks and `chrome/`: the tweaks bring their own. Its name is «<the original's name> (MyFox)».
+locks and `chrome/`: the tweaks bring their own. Its name is «<the original's name> (MyFox)», or the one
+given with `--name`.
 
-The Firefox account:
+`--move` moves the profile instead: the copy takes the Firefox account along, and the original is
+deleted from its folder and from that Firefox's profile list. That happens last, so a failure or a
+cancel leaves the original as it was.
+
+The copy gets the MyFox theme that looks like its own theme (light or dark; if it follows the
+system, the system's), switched on at its first start: the theme the original had would hide most of
+the tweaks.
+
+The Firefox account when copying:
 
 | `--sync` | In the copy | In the original |
 |---|---|---|
@@ -51,6 +60,10 @@ remove`) or MyFox is [uninstalled](Uninstalling).
 
 A profile last opened by a newer Firefox may not work right in an older one: the import then needs
 a confirmation (`--allow-downgrade`).
+
+Importing from the browser: the profiles section of `about:myfox` (with MyFox 1.2.3 and newer tweaks).
+The page has the choices made before the start; MyFox then closes its Firefox, imports, and starts
+it again. Making a profile the default works the same way there.
 
 Importing on install: the «Profile» field of the install form or the `--import`, `--sync`,
 `--allow-downgrade` flags (see [Installation](Installation)).

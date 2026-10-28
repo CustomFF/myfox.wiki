@@ -9,7 +9,7 @@ running its commands.
 {
     "launcher": "/home/user/.local/share/myfox/bin/myfox",
     "version": "1.1.20",
-    "features": ["command", "command-backup", "profiles", "update"]
+    "features": ["command", "command-backup", "profiles", "update", "profiles-import"]
 }
 ```
 
@@ -25,6 +25,7 @@ running its commands.
 | `command-backup` | the `backup` field and the `--keep-backup` flag |
 | `profiles` | `myfox profile list --json` and `myfox profile apply <ID> --json` |
 | `update` | `myfox refresh --json` |
+| `profiles-import` | `myfox profile import … --relaunch` and `myfox profile use <ID> --relaunch` |
 
 The file is updated on install, reinstall and every `myfox refresh`. If the tweaks were installed
 without MyFox, there is no such file.
@@ -76,6 +77,8 @@ Asks nothing. Prints one line of JSON, an array of profiles, exit code 0:
 | `last_used` | when a Firefox last opened it (UTC, `2026-10-26T18:23:52Z`), or `null` |
 | `last_version` | the Firefox version that last opened it, or `null` |
 | `imported_from` | the original's folder for an imported profile, or `null` |
+| `moved` | whether the profile was moved (`--move`): `imported_from` is gone then |
+| `account` | whether it is signed in to a Firefox account |
 
 On an error: `{"error": "…"}`, exit code 1.
 
@@ -86,6 +89,25 @@ Prints `{"ok": true, "id": "…"}`, exit code 0, or `{"error": "…"}`, exit cod
 
 Switching, creating, importing and deleting profiles change Firefox's profile list, which MyFox's
 Firefox rewrites when it exits: they only run with it closed (see [Profiles](Profiles)).
+
+## Importing and switching profiles from the page
+
+`profiles-import` in `features`. Everything is chosen on the page; the page starts the command,
+detached, and does nothing more:
+
+```bash
+myfox profile import <ID> [--move | --sync none|copy|move] [--name NAME] [--use | --open] [--allow-downgrade] --relaunch --gui
+myfox profile use <ID> --relaunch --gui
+```
+
+`--relaunch`: no questions; MyFox's window only shows the progress. MyFox closes every open MyFox
+profile (`firefox-myfox --profile <folder> --myfox-quit`, the session is kept), waits up to 60 s,
+does the work and starts them again, also after an error or a cancel (then all is as it was). On
+success the window closes itself; on an error it stays with the message. Nothing comes back to the
+page: the next `myfox profile list --json` shows the result.
+
+A profile opened beside the default one is started as `firefox-myfox --profile <folder>`, without
+`--no-remote`: such an instance takes no commands and couldn't be closed for an import.
 
 ## myfox refresh --json
 

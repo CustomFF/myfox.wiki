@@ -9,7 +9,7 @@
 {
     "launcher": "/home/user/.local/share/myfox/bin/myfox",
     "version": "1.1.20",
-    "features": ["command", "command-backup", "profiles", "update"]
+    "features": ["command", "command-backup", "profiles", "update", "profiles-import"]
 }
 ```
 
@@ -25,6 +25,7 @@
 | `command-backup` | поле `backup` и флаг `--keep-backup` |
 | `profiles` | `myfox profile list --json` и `myfox profile apply <ID> --json` |
 | `update` | `myfox refresh --json` |
+| `profiles-import` | `myfox profile import … --relaunch` и `myfox profile use <ID> --relaunch` |
 
 Файл обновляется при установке, переустановке и каждом `myfox refresh`. Если твики установлены без
 MyFox, файла нет.
@@ -76,6 +77,8 @@ myfox profile list --all --json  # и профили других Firefox
 | `last_used` | когда его последний раз открывал Firefox (UTC, `2026-10-26T18:23:52Z`) или `null` |
 | `last_version` | версия Firefox, открывавшего его последним, или `null` |
 | `imported_from` | у импортированного — каталог исходного, иначе `null` |
+| `moved` | перенесён ли профиль (`--move`): тогда `imported_from` уже нет |
+| `account` | есть ли в нём вход в аккаунт Firefox |
 
 При ошибке: `{"error": "…"}`, код выхода 1.
 
@@ -86,6 +89,25 @@ myfox profile list --all --json  # и профили других Firefox
 
 Переключение, создание, импорт и удаление профилей меняют список профилей Firefox, который Firefox
 MyFox перезаписывает при выходе: они выполняются только при закрытом Firefox (см. [Профили](Профили)).
+
+## Импорт и переключение профилей со страницы
+
+`profiles-import` в `features`. Всё выбирается на странице; страница запускает команду отдельным
+процессом и больше ничего не делает:
+
+```bash
+myfox profile import <ID> [--move | --sync none|copy|move] [--name ИМЯ] [--use | --open] [--allow-downgrade] --relaunch --gui
+myfox profile use <ID> --relaunch --gui
+```
+
+`--relaunch`: без вопросов, окно MyFox только показывает ход. MyFox закрывает все открытые профили
+MyFox (`firefox-myfox --profile <папка> --myfox-quit`, сессия сохраняется), ждёт до 60 с, выполняет
+работу и запускает их снова — и после ошибки или отмены (тогда всё как было). При успехе окно
+закрывается само, при ошибке остаётся с сообщением. На страницу ничего не возвращается: результат
+виден в следующем `myfox profile list --json`.
+
+Профиль рядом с основным запускается как `firefox-myfox --profile <папка>`, без `--no-remote`: такой
+экземпляр не принимает команд, и его нельзя было бы закрыть для импорта.
 
 ## myfox refresh --json
 
