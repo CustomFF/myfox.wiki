@@ -26,7 +26,7 @@ profiles created by MyFox are deleted.
 
 ## The Firefox account of an imported profile
 
-If the MyFox profile was imported from another Firefox with the sync option "Move here", the
+If the MyFox profile was imported from another Firefox with the sync option "Move to MyFox", the
 original profile was signed out, and its account files were saved next to themselves as
 `signedInUser.json.myfox-backup` and `prefs.js.myfox-backup`.
 
