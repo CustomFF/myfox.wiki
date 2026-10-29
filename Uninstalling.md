@@ -13,6 +13,7 @@ Doesn't run while Firefox is running.
 - the shortcut;
 - the `firefox` shell command, if on; the previous `firefox` is put back;
 - the `myfox` command;
+- the [completion](Commands#completion) scripts MyFox put in place;
 - `~/.local/share/myfox` and `~/.local/state/myfox`.
 
 ## The profile

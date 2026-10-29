@@ -7,6 +7,7 @@
 | `myfox uninstall [--remove-profile] [--no-restore-sync]` | [uninstall](Uninstalling) MyFox |
 | `myfox command [on\|off] [--keep-backup] [--json]` | the [firefox shell command](The-firefox-shell-command) |
 | `myfox profile list\|new\|import\|apply\|use\|remove` | [profiles](Profiles): list, create, import, apply the tweaks, switch, delete |
+| `myfox completion bash\|zsh\|fish` | print the [completion](#completion) script |
 | `myfox help` | the list of commands |
 | `myfox --version` | the MyFox version |
 
@@ -31,6 +32,29 @@ printed, with the command to run with `-y`; exit code 1.
 
 `reinstall` and `uninstall` don't run while Firefox is running; for `profile`, see
 [Profiles](Profiles#restrictions).
+
+## Completion
+
+Tab completes `myfox`'s commands (with their descriptions in zsh and fish), flags and their values,
+and profile IDs for `myfox profile …`. MyFox 1.3.0 or newer sets it up itself, and an older install
+gets it with `myfox refresh`; it takes effect in a new shell:
+
+| Shell | Where |
+|---|---|
+| bash | `~/.local/share/bash-completion/completions/myfox` (needs the bash-completion package, which most distributions have) |
+| fish | `~/.local/share/fish/vendor_completions.d/myfox.fish` |
+| zsh | `_myfox` in the first folder of your own in `$fpath`: in the home folder, writable, not in a plugin manager's git checkout (such as `~/.zsh/completions`) |
+
+zsh has no such folder by default. Without one, the install says so, and it is set up by hand: add
+to `~/.zshrc`, after `compinit`,
+
+```sh
+eval "$(myfox completion zsh)"
+```
+
+or save the output of `myfox completion zsh` as `_myfox` in a folder of `$fpath`.
+`myfox completion --help` describes this for every shell. A file of the same name that isn't
+MyFox's is left alone. `myfox uninstall` removes the scripts it put there.
 
 ## Reinstalling
 
