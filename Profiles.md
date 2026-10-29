@@ -29,7 +29,7 @@ Without an ID, the command asks which profile (with `-y` or without a terminal, 
 
 ## Restrictions
 
-- Commands that change the profile list (`new`, `import`, `use`, `remove`) wait until MyFox's
+- Commands that add to or change the profile list (`new`, `import`, `use`) wait until MyFox's
   Firefox is closed.
 - `apply`, `remove` and the profile being imported must not be open in any Firefox.
 

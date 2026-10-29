@@ -9,7 +9,7 @@ running its commands.
 {
     "launcher": "/home/user/.local/share/myfox/bin/myfox",
     "version": "1.1.20",
-    "features": ["command", "command-backup", "profiles", "update", "profiles-import", "update-check"]
+    "features": ["command", "command-backup", "profiles", "update", "profiles-import", "update-check", "profiles-remove"]
 }
 ```
 
@@ -27,6 +27,7 @@ running its commands.
 | `update` | `myfox refresh --json` |
 | `profiles-import` | `myfox profile import … --relaunch` and `myfox profile use <ID> --relaunch` |
 | `update-check` | `myfox refresh --check --json` and `<install>/myfox-updates.json` |
+| `profiles-remove` | `myfox profile remove <ID> -y` with MyFox's Firefox open |
 
 The file is updated on install, reinstall and every `myfox refresh`. If the tweaks were installed
 without MyFox, there is no such file.
@@ -88,8 +89,21 @@ On an error: `{"error": "…"}`, exit code 1.
 Applies the tweaks to a profile related to MyFox. Asks nothing; the profile must not be open.
 Prints `{"ok": true, "id": "…"}`, exit code 0, or `{"error": "…"}`, exit code 1.
 
-Switching, creating, importing and deleting profiles change Firefox's profile list, which MyFox's
-Firefox rewrites when it exits: they only run with it closed (see [Profiles](Profiles)).
+Switching, creating and importing profiles change Firefox's profile list, which MyFox's Firefox
+rewrites when it exits: they only run with it closed (see [Profiles](Profiles)).
+
+## Deleting a profile from the page
+
+`profiles-remove` in `features`. The page asks for the confirmation itself and runs
+
+```bash
+myfox profile remove <ID> -y [--no-restore-sync]
+```
+
+No window, no questions; MyFox's Firefox may stay open, only the profile being deleted must be
+closed. Exit code 0: deleted. Exit code 1: not deleted, the reason is on stderr (the profile is open,
+it is the default one, it wasn't created by MyFox, or the original a moved account goes back to is
+open; that last one goes away with `--no-restore-sync`).
 
 ## Importing and switching profiles from the page
 

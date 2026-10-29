@@ -9,7 +9,7 @@
 {
     "launcher": "/home/user/.local/share/myfox/bin/myfox",
     "version": "1.1.20",
-    "features": ["command", "command-backup", "profiles", "update", "profiles-import", "update-check"]
+    "features": ["command", "command-backup", "profiles", "update", "profiles-import", "update-check", "profiles-remove"]
 }
 ```
 
@@ -27,6 +27,7 @@
 | `update` | `myfox refresh --json` |
 | `profiles-import` | `myfox profile import … --relaunch` и `myfox profile use <ID> --relaunch` |
 | `update-check` | `myfox refresh --check --json` и `<install>/myfox-updates.json` |
+| `profiles-remove` | `myfox profile remove <ID> -y` при открытом Firefox MyFox |
 
 Файл обновляется при установке, переустановке и каждом `myfox refresh`. Если твики установлены без
 MyFox, файла нет.
@@ -88,8 +89,21 @@ myfox profile list --all --json  # и профили других Firefox
 Применяет твики к профилю, связанному с MyFox. Ничего не спрашивает; профиль не должен быть открыт.
 Печатает `{"ok": true, "id": "…"}`, код выхода 0, или `{"error": "…"}`, код выхода 1.
 
-Переключение, создание, импорт и удаление профилей меняют список профилей Firefox, который Firefox
-MyFox перезаписывает при выходе: они выполняются только при закрытом Firefox (см. [Профили](Профили)).
+Переключение, создание и импорт профилей меняют список профилей Firefox, который Firefox MyFox
+перезаписывает при выходе: они выполняются только при закрытом Firefox (см. [Профили](Профили)).
+
+## Удаление профиля со страницы
+
+`profiles-remove` в `features`. Страница сама спрашивает подтверждение и запускает
+
+```bash
+myfox profile remove <ID> -y [--no-restore-sync]
+```
+
+Без окна и без вопросов; Firefox MyFox может оставаться открытым, закрыт должен быть только
+удаляемый профиль. Код 0 — удалён. Код 1 — не удалён, причина в stderr (профиль открыт, он
+открывается по умолчанию, его создал не MyFox, или открыт исходный профиль, куда возвращается
+перенесённый аккаунт; последнее снимается `--no-restore-sync`).
 
 ## Импорт и переключение профилей со страницы
 
