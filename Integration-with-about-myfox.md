@@ -80,6 +80,7 @@ Asks nothing. Prints one line of JSON, an array of profiles, exit code 0:
 | `last_version` | the Firefox version that last opened it, or `null` |
 | `imported_from` | the original's folder for an imported profile, or `null` |
 | `moved` | whether the profile was moved (`--move`): `imported_from` is gone then |
+| `restore_sync` | the folder `myfox profile remove` gives the Firefox account back to (the import moved it into this copy), or `null`; then `--no-restore-sync` keeps it in the copy. Since MyFox 1.3.2 |
 | `account` | whether it is signed in to a Firefox account |
 
 On an error: `{"error": "…"}`, exit code 1.

@@ -80,6 +80,7 @@ myfox profile list --all --json  # и профили других Firefox
 | `last_version` | версия Firefox, открывавшего его последним, или `null` |
 | `imported_from` | у импортированного — каталог исходного, иначе `null` |
 | `moved` | перенесён ли профиль (`--move`): тогда `imported_from` уже нет |
+| `restore_sync` | каталог, куда `myfox profile remove` вернёт аккаунт Firefox (импорт перенёс его в эту копию), иначе `null`; `--no-restore-sync` оставляет его в копии. С MyFox 1.3.2 |
 | `account` | есть ли в нём вход в аккаунт Firefox |
 
 При ошибке: `{"error": "…"}`, код выхода 1.
