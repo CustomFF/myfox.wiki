@@ -14,15 +14,16 @@ MyFox can use several profiles, take a profile over from another Firefox and swi
 | Command | Action |
 |---|---|
 | `myfox profile list [--all] [--json]` | the profiles related to MyFox; `--all` also other Firefoxes' ones and the empty placeholders, marked as such; `--json` for programs |
-| `myfox profile new [--use]` | a new empty profile with the tweaks |
+| `myfox profile new [--name NAME] [--use] [--open]` | a new empty profile with the tweaks |
 | `myfox profile import <ID\|folder> [--move] [--sync none\|copy\|move] [--name NAME] [--allow-downgrade] [--use] [--open]` | copy or move another Firefox's profile into a new MyFox profile |
 | `myfox profile apply <ID>` | apply the tweaks to a related profile |
 | `myfox profile use <ID>` | which profile MyFox's Firefox opens |
 | `myfox profile remove <ID> [--no-restore-sync]` | delete a profile MyFox created (not the one in use) |
+| `myfox profile rename <ID> <NAME>` | rename a profile MyFox created |
 
 An empty placeholder is a profile no Firefox ever opened, with nothing in it but `times.json`: a Firefox's first start leaves one named `default` for versions before 67. MyFox shows it only with `--all`, as not a profile.
 
-`--use`: MyFox's Firefox opens the new profile from now on. `--open`: open the imported profile once done. `--gui` and `-y` work as for the other
+`--use`: MyFox's Firefox opens the new profile from now on. `--open`: open the new or imported profile in a window of its own once done. `--gui` and `-y` work as for the other
 [commands](Commands).
 
 The ID is the first column of `myfox profile list`: the profile's folder name, with `snap:` or
@@ -31,8 +32,11 @@ Without an ID, the command asks which profile (with `-y` or without a terminal, 
 
 ## Restrictions
 
-- Commands that add to or change the profile list (`new`, `import`, `use`) wait until MyFox's
-  Firefox is closed.
+- Only switching the profile MyFox's Firefox opens (`use`, `--use`) waits until that Firefox is
+  closed. Making, importing, renaming and deleting other profiles work with it open.
+- Firefox's own profile list (`profiles.ini`, what `firefox -p` shows) has only the profile MyFox
+  opens: a running Firefox rewrites that list and would take back changes made meanwhile. MyFox finds
+  its other profiles itself. `myfox refresh` with Firefox closed tidies entries an older MyFox left.
 - `apply`, `remove` and the profile being imported must not be open in any Firefox.
 
 ## Importing

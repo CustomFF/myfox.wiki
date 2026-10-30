@@ -9,7 +9,7 @@
 {
     "launcher": "/home/user/.local/share/myfox/bin/myfox",
     "version": "1.1.20",
-    "features": ["command", "command-backup", "profiles", "update", "profiles-import", "update-check", "profiles-remove"]
+    "features": ["command", "command-backup", "profiles", "update", "profiles-import", "update-check", "profiles-remove", "profiles-new", "profiles-rename"]
 }
 ```
 
@@ -28,6 +28,8 @@
 | `profiles-import` | `myfox profile import … --relaunch` и `myfox profile use <ID> --relaunch` |
 | `update-check` | `myfox refresh --check --json` и `<install>/myfox-updates.json` |
 | `profiles-remove` | `myfox profile remove <ID> -y` при открытом Firefox MyFox |
+| `profiles-new` | `myfox profile new [--name ИМЯ] [--open] -y` и `myfox profile import …` без `--use` при открытом Firefox MyFox; `new --use --relaunch`. С MyFox 1.4.0 |
+| `profiles-rename` | `myfox profile rename <ID> <ИМЯ> --json`. С MyFox 1.4.0 |
 
 Файл обновляется при установке, переустановке и каждом `myfox refresh`. Если твики установлены без
 MyFox, файла нет.
@@ -91,8 +93,32 @@ myfox profile list --all --json  # и профили других Firefox
 Применяет твики к профилю, связанному с MyFox. Ничего не спрашивает; профиль не должен быть открыт.
 Печатает `{"ok": true, "id": "…"}`, код выхода 0, или `{"error": "…"}`, код выхода 1.
 
-Переключение, создание и импорт профилей меняют список профилей Firefox, который Firefox MyFox
-перезаписывает при выходе: они выполняются только при закрытом Firefox (см. [Профили](Профили)).
+Смена профиля, который открывает Firefox MyFox, меняет список профилей Firefox, а запущенный Firefox
+его перезаписывает: она выполняется только при закрытом Firefox (`--relaunch`, ниже). С `profiles-new`
+создание, импорт (без `--use`), переименование и удаление остальных профилей работают при открытом
+(см. [Профили](Профили)).
+
+## Создание профиля со страницы
+
+`profiles-new` в `features`. Без окна и без вопросов:
+
+```bash
+myfox profile new [--name ИМЯ] [--open] -y            # рядом с открытым Firefox; --open — в отдельном окне
+myfox profile new [--name ИМЯ] --use --relaunch --gui   # его MyFox будет открывать
+myfox profile import <ID> … -y                        # без --use — --relaunch не нужен
+```
+
+Код 0 — готово; 1 — нет, причина в stderr.
+
+## Переименование профиля со страницы
+
+`profiles-rename` в `features`. Только профили, созданные MyFox (`created` в списке), при открытом Firefox:
+
+```bash
+myfox profile rename <ID> <ИМЯ> --json
+```
+
+Печатает `{"ok": true, "id": "…", "name": "…"}`, код 0, или `{"error": "…"}`, код 1.
 
 ## Удаление профиля со страницы
 

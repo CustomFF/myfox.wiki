@@ -9,7 +9,7 @@ running its commands.
 {
     "launcher": "/home/user/.local/share/myfox/bin/myfox",
     "version": "1.1.20",
-    "features": ["command", "command-backup", "profiles", "update", "profiles-import", "update-check", "profiles-remove"]
+    "features": ["command", "command-backup", "profiles", "update", "profiles-import", "update-check", "profiles-remove", "profiles-new", "profiles-rename"]
 }
 ```
 
@@ -28,6 +28,8 @@ running its commands.
 | `profiles-import` | `myfox profile import … --relaunch` and `myfox profile use <ID> --relaunch` |
 | `update-check` | `myfox refresh --check --json` and `<install>/myfox-updates.json` |
 | `profiles-remove` | `myfox profile remove <ID> -y` with MyFox's Firefox open |
+| `profiles-new` | `myfox profile new [--name NAME] [--open] -y` and `myfox profile import …` without `--use` with MyFox's Firefox open; `new --use --relaunch`. Since MyFox 1.4.0 |
+| `profiles-rename` | `myfox profile rename <ID> <NAME> --json`. Since MyFox 1.4.0 |
 
 The file is updated on install, reinstall and every `myfox refresh`. If the tweaks were installed
 without MyFox, there is no such file.
@@ -91,8 +93,32 @@ On an error: `{"error": "…"}`, exit code 1.
 Applies the tweaks to a profile related to MyFox. Asks nothing; the profile must not be open.
 Prints `{"ok": true, "id": "…"}`, exit code 0, or `{"error": "…"}`, exit code 1.
 
-Switching, creating and importing profiles change Firefox's profile list, which MyFox's Firefox
-rewrites when it exits: they only run with it closed (see [Profiles](Profiles)).
+Switching the profile MyFox's Firefox opens changes Firefox's profile list, which a running Firefox
+rewrites: it only runs with that Firefox closed (`--relaunch`, below). With `profiles-new`, making,
+importing (without `--use`), renaming and deleting other profiles run with it open
+(see [Profiles](Profiles)).
+
+## Making a profile from the page
+
+`profiles-new` in `features`. No window, no questions:
+
+```bash
+myfox profile new [--name NAME] [--open] -y          # beside the open Firefox; --open: in a window of its own
+myfox profile new [--name NAME] --use --relaunch --gui   # the one MyFox opens from now on
+myfox profile import <ID> … -y                        # without --use: no --relaunch needed
+```
+
+Exit code 0: done; 1: not done, the reason on stderr.
+
+## Renaming a profile from the page
+
+`profiles-rename` in `features`. Only profiles MyFox created (`created` in the list), with Firefox open:
+
+```bash
+myfox profile rename <ID> <NAME> --json
+```
+
+Prints `{"ok": true, "id": "…", "name": "…"}`, exit code 0, or `{"error": "…"}`, exit code 1.
 
 ## Deleting a profile from the page
 
