@@ -13,12 +13,14 @@ MyFox can use several profiles, take a profile over from another Firefox and swi
 
 | Command | Action |
 |---|---|
-| `myfox profile list [--all] [--json]` | the profiles related to MyFox; `--all` also other Firefoxes' ones; `--json` for programs |
+| `myfox profile list [--all] [--json]` | the profiles related to MyFox; `--all` also other Firefoxes' ones and the empty placeholders, marked as such; `--json` for programs |
 | `myfox profile new [--use]` | a new empty profile with the tweaks |
 | `myfox profile import <ID\|folder> [--move] [--sync none\|copy\|move] [--name NAME] [--allow-downgrade] [--use] [--open]` | copy or move another Firefox's profile into a new MyFox profile |
 | `myfox profile apply <ID>` | apply the tweaks to a related profile |
 | `myfox profile use <ID>` | which profile MyFox's Firefox opens |
 | `myfox profile remove <ID> [--no-restore-sync]` | delete a profile MyFox created (not the one in use) |
+
+An empty placeholder is a profile no Firefox ever opened, with nothing in it but `times.json`: a Firefox's first start leaves one named `default` for versions before 67. MyFox shows it only with `--all`, as not a profile.
 
 `--use`: MyFox's Firefox opens the new profile from now on. `--open`: open the imported profile once done. `--gui` and `-y` work as for the other
 [commands](Commands).
