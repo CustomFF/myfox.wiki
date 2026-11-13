@@ -7,13 +7,14 @@
 | `myfox uninstall [--remove-profile] [--no-restore-sync]` | [uninstall](Uninstalling) MyFox |
 | `myfox command [on\|off] [--keep-backup] [--json]` | the [firefox shell command](The-firefox-shell-command) |
 | `myfox profile list\|new\|import\|apply\|use\|remove` | [profiles](Profiles): list, create, import, apply the tweaks, switch, delete |
+| `myfox tweaks [versions\|use <version>]` | the [tweaks version](Updating#tweaks-version): show, list, choose |
 | `myfox completion bash\|zsh\|fish` | print the [completion](#completion) script |
 | `myfox help` | the list of commands |
 | `myfox --version` | the MyFox version |
 
 ## Common flags
 
-For `refresh`, `reinstall`, `uninstall`, `command`, `profile` (except `list`):
+For `refresh`, `reinstall`, `uninstall`, `command`, `profile` (except `list`); `tweaks use` takes only `-y`:
 
 | Flag | Action |
 |---|---|

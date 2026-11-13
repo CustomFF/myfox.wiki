@@ -31,3 +31,25 @@ Updated tweaks apply after Firefox restarts. If Firefox is running, the update d
 Windows and tabs are restored.
 
 To restart by hand: the "Restart" item in the shortcut's menu or `myfox browser --myfox-restart`.
+
+## Tweaks version
+
+The tweaks are made for the current Firefox beta and checked on the stable release before it: tweaks
+161.x are for Firefox 161 beta and 160. If your Firefox is older and the newest tweaks misbehave on
+it, go back to the ones made for it (MyFox 1.5.0 or newer):
+
+```bash
+myfox tweaks                     # the installed tweaks version, whether it is pinned, the Firefox version
+myfox tweaks versions            # one line per Firefox version; --all: every version
+myfox tweaks use 159             # the newest tweaks for Firefox 159
+myfox tweaks use 159.4           # exactly this version
+myfox tweaks use latest          # back to the newest
+```
+
+`myfox tweaks versions` marks the line that fits your Firefox. Versions from 159.0 on are offered.
+A version chosen with `use` is pinned: `myfox refresh` doesn't update the tweaks and says they are
+pinned. `use latest` installs the newest and removes the pin. Fixes don't go into older tweaks
+versions, so a Firefox version means its newest tweaks. The dialog warns when the chosen tweaks are
+made for a much newer or an older Firefox, but doesn't refuse.
+
+Firefox keeps updating itself: once it has caught up, go back with `myfox tweaks use latest`.
