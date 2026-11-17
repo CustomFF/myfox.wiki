@@ -45,4 +45,4 @@ firefox` go by. No administrator rights are needed.
 An App Paths entry of your user's that was already there (a Firefox installed for you only) is kept
 in `HKEY_CURRENT_USER\Software\CustomFF\MyFox\AppPathsBackup` and put back when the command is
 turned off and when MyFox is uninstalled; `off --keep-backup` leaves it there. A Firefox installed
-for all users has its entry elsewhere and is not touched.
+for all users has its entry elsewhere and is not touched; Win+R takes your user's entry first.
