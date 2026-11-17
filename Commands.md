@@ -36,7 +36,7 @@ printed, with the command to run with `-y`; exit code 1.
 
 ## Completion
 
-Tab completes `myfox`'s commands (with their descriptions in zsh and fish), flags and their values,
+Linux only. Tab completes `myfox`'s commands (with their descriptions in zsh and fish), flags and their values,
 and profile IDs for `myfox profile …`. MyFox 1.3.0 or newer sets it up itself, and an older install
 gets it with `myfox refresh`; it takes effect in a new shell:
 

@@ -19,7 +19,8 @@ myfox refresh -y         # without confirmation
 myfox refresh --force    # reinstall every component, even with no new versions
 ```
 
-The same is the "Update MyFox" item in the shortcut's context menu.
+The same is the "Update MyFox" item in the shortcut's context menu; on Windows, Start menu > MyFox >
+Update MyFox.
 
 The dialog shows "current → new" for each component and the list of changes. The full list of
 changes is on the `about:myfox#changelog` page in Firefox.
