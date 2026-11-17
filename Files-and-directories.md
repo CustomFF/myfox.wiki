@@ -34,3 +34,24 @@ Profiles are in `~/.mozilla/firefox` or `~/.config/mozilla/firefox`. A profile M
 
 In the original of a profile imported with the account moved: `signedInUser.json.myfox-backup` and
 `prefs.js.myfox-backup`, the account as it was (see [Uninstalling](Uninstalling)).
+
+## Windows
+
+| Path | Contents |
+|---|---|
+| `%LOCALAPPDATA%\myfox\python\` | the Python MyFox runs on |
+| `%LOCALAPPDATA%\myfox\myfox\` | MyFox |
+| `%LOCALAPPDATA%\myfox\tweaks\` | the downloaded tweaks release |
+| `%LOCALAPPDATA%\myfox\dearpygui\` | the GUI library (x64) |
+| `%LOCALAPPDATA%\myfox\firefox\` | Firefox (the default folder) |
+| `%LOCALAPPDATA%\myfox\bin\myfox.cmd` | the `myfox` command; `bin\` is on the user's PATH |
+| `%LOCALAPPDATA%\myfox\bin\myfoxw.pyw` | MyFox without a console window (Start menu, about:myfox) |
+| `%LOCALAPPDATA%\myfox\bin\firefox.cmd` | the [firefox command](The-firefox-shell-command), if on |
+| `%LOCALAPPDATA%\myfox\state\state.json` | the install parameters and component versions |
+| `%APPDATA%\Microsoft\Windows\Start Menu\Programs\MyFox\` | the Start menu shortcuts |
+| `%APPDATA%\Mozilla\Firefox\` | the profiles, as for any Firefox |
+
+In the registry, all under HKEY_CURRENT_USER: `Environment\Path` (MyFox's `bin`),
+`Software\Microsoft\Windows\CurrentVersion\Uninstall\MyFox` (Settings > Apps), and with the
+firefox command on, `Software\Microsoft\Windows\CurrentVersion\App Paths\firefox.exe`
+(`Software\CustomFF\MyFox\AppPathsBackup`: a previous entry of yours it replaced).

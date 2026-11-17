@@ -7,6 +7,8 @@ myfox uninstall --no-restore-sync  # leave the Firefox account in the MyFox prof
 
 Doesn't run while Firefox is running.
 
+On Windows also Start menu > MyFox > Uninstall MyFox, or Settings > Apps > MyFox > Uninstall.
+
 ## What is removed
 
 - Firefox;
@@ -14,7 +16,9 @@ Doesn't run while Firefox is running.
 - the `firefox` shell command, if on; the previous `firefox` is put back;
 - the `myfox` command;
 - the [completion](Commands#completion) scripts MyFox put in place;
-- `~/.local/share/myfox` and `~/.local/state/myfox`.
+- `~/.local/share/myfox` and `~/.local/state/myfox`; on Windows `%LOCALAPPDATA%\myfox` (its Python
+  a moment after MyFox exits), the Start menu folder, the Settings > Apps entry, MyFox's folder on
+  the user's PATH.
 
 ## The profile
 

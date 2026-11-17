@@ -1,13 +1,22 @@
 ## Requirements
 
-- Linux, x86_64 or aarch64
+Linux:
+
+- x86_64 or aarch64
 - Python 3.8 or newer
 - curl
 - for the graphical mode, a graphical session
 
-No root is needed.
+Windows (MyFox 1.6.0 or newer):
+
+- Windows 10 or 11, x64 or ARM64; the graphical mode only on x64
+- nothing else: MyFox brings its own Python
+
+No root or administrator rights are needed.
 
 ## Running
+
+Linux:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/CustomFF/myfox/master/get.sh | sh
@@ -18,6 +27,21 @@ Flags go after `sh -s --`:
 ```bash
 curl -fsSL https://raw.githubusercontent.com/CustomFF/myfox/master/get.sh | sh -s -- --gui
 ```
+
+Windows, in PowerShell (not as administrator):
+
+```powershell
+irm https://raw.githubusercontent.com/CustomFF/myfox/master/get.ps1 | iex
+```
+
+With flags:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/CustomFF/myfox/master/get.ps1))) --gui
+```
+
+Saving get.ps1 and running the file doesn't work on a Windows with default settings (scripts are
+not allowed to run there); `irm … | iex` is not affected.
 
 ## Modes
 
@@ -47,14 +71,14 @@ parameters and the command with `-y` are printed, exit code 1.
 
 | Field | Default | Note |
 |---|---|---|
-| Folder | `~/.local/share/myfox/firefox` | |
+| Folder | `~/.local/share/myfox/firefox`; Windows: `%LOCALAPPDATA%\myfox\firefox` | |
 | Profile | new | a profile related to MyFox, used as it is; «Import: …» another Firefox's profile; «Import from a folder…» |
 | Sync | leave in the old profile | only when importing a profile signed in to a Firefox account |
 | Channel | stable | stable or beta |
 | MyFox tweaks | yes | |
 | Theme | dark | dark or light; only with the tweaks |
 | DNS over HTTPS | yes | the tweaks turn it on (Cloudflare) at the profile's first start; only with the tweaks |
-| Firefox language | from `$LANG` | |
+| Firefox language | from `$LANG`; Windows: the display language | |
 | Shell command | no | |
 
 ## What gets installed
@@ -72,6 +96,20 @@ parameters and the command with `-y` are printed, exit code 1.
 6. The `firefox` shell command, if chosen.
 
 The tweaks apply only in the MyFox profile. A system-wide Firefox is not affected.
+
+## On Windows
+
+1. `get.ps1` puts python.org's embeddable Python (a fixed version, checked by its checksum) into
+   `%LOCALAPPDATA%\myfox\python` and starts the install with it. Nothing is installed system-wide.
+2. Firefox comes from Mozilla's full installer, unpacked without installing (`/ExtractDir`), into
+   the chosen folder. It updates itself there.
+3. The `myfox` command: `%LOCALAPPDATA%\myfox\bin` goes onto your user's PATH (a terminal opened
+   after the install sees it).
+4. Instead of the shortcut: a MyFox folder in the Start menu with Firefox, Update MyFox and
+   Uninstall MyFox, and MyFox in Settings > Apps.
+5. The [firefox command](The-firefox-shell-command), if chosen, also answers Win+R.
+
+The KDE Plasma add-on and the shell completion scripts are Linux's.
 
 ## Cancelling
 

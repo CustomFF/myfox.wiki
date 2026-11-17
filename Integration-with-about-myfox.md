@@ -15,7 +15,8 @@ running its commands.
 
 | Field | Value |
 |---|---|
-| `launcher` | the path to the `myfox` command |
+| `launcher` | the path to the `myfox` command (Windows: `pythonw.exe`, see `launch`) |
+| `launch` | Windows only: `[pythonw.exe, myfoxw.pyw]`, the program and the first argument to run MyFox with. Use it there instead of `launcher`. Since MyFox 1.6.0 |
 | `version` | the installed MyFox version |
 | `features` | the supported capabilities; check these, not the version number |
 
@@ -33,6 +34,23 @@ running its commands.
 
 The file is updated on install, reinstall and every `myfox refresh`. If the tweaks were installed
 without MyFox, there is no such file.
+
+## Security
+
+The page is part of the browser (`about:` with the system principal), not a website: sites can't
+open it by a link, embed it or script it. It runs MyFox with arguments that may come from elsewhere
+(profile names, folders), so:
+
+- it runs only `launch` (or `launcher`) from `myfox.json`, which MyFox wrote, and hands the
+  arguments to the program as a list, never through a shell;
+- on Windows, never a batch file: `cmd.exe` reads a quote and an `&` in an argument as commands
+  (a profile named `x"&calc&"` would start a program). Hence `launch` and `pythonw`, which take the
+  arguments as they are; `launcher` is `pythonw.exe` there too, which run alone does nothing;
+- the buttons act on a real click only.
+
+Replacing MyFox's files takes write access to the user's own home folder, which already allows
+anything done as that user (the Firefox the page runs in is there too): MyFox can't and doesn't
+claim to guard against that.
 
 ## myfox command --json
 

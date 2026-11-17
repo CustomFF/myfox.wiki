@@ -35,3 +35,14 @@ terminal may need `hash -r`.
 ## For programs
 
 `--json`: no questions, the result as JSON; see [Integration with about:myfox](Integration-with-about-myfox).
+
+## Windows
+
+`%LOCALAPPDATA%\myfox\bin\firefox.cmd` for terminals (the folder is on the user's PATH), and an
+App Paths entry of your user's for `firefox.exe`, which Win+R, the Run box and `Start-Process
+firefox` go by. No administrator rights are needed.
+
+An App Paths entry of your user's that was already there (a Firefox installed for you only) is kept
+in `HKEY_CURRENT_USER\Software\CustomFF\MyFox\AppPathsBackup` and put back when the command is
+turned off and when MyFox is uninstalled; `off --keep-backup` leaves it there. A Firefox installed
+for all users has its entry elsewhere and is not touched.
