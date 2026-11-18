@@ -7,7 +7,7 @@ myfox uninstall --no-restore-sync  # leave the Firefox account in the MyFox prof
 
 Doesn't run while Firefox is running.
 
-On Windows also Start menu > MyFox > Uninstall MyFox, or Settings > Apps > MyFox > Uninstall.
+On Windows also Settings > Apps > MyFox > Uninstall.
 
 ## What is removed
 

@@ -105,8 +105,8 @@ The tweaks apply only in the MyFox profile. A system-wide Firefox is not affecte
    the chosen folder. It updates itself there.
 3. The `myfox` command: `%LOCALAPPDATA%\myfox\bin` goes onto your user's PATH (a terminal opened
    after the install sees it).
-4. Instead of the shortcut: a MyFox folder in the Start menu with Firefox, Update MyFox and
-   Uninstall MyFox, and MyFox in Settings > Apps.
+4. Instead of the shortcut: a MyFox folder in the Start menu with Firefox, Firefox Private
+   Browsing and Update MyFox, and MyFox in Settings > Apps (that's where it's uninstalled).
 5. The [firefox command](The-firefox-shell-command), if chosen, also answers Win+R.
 
 The KDE Plasma add-on and the shell completion scripts are Linux's.
