@@ -8,7 +8,7 @@ myfox command off           # выключить
 
 Включить при установке: отметка «Команда оболочки» в форме или флаг `--firefox-command`.
 
-`~/.local/bin/firefox` — ссылка на `<каталог установки>/firefox-myfox`.
+`~/.local/bin/firefox` – ссылка на `<каталог установки>/firefox-myfox`.
 
 ## Если firefox там уже есть
 
@@ -33,7 +33,7 @@ Alias или функция оболочки с именем `firefox` имею�
 
 ## Для программ
 
-`--json` — без вопросов, результат в JSON; см. [Интеграция с about:myfox](Интеграция-с-about-myfox).
+`--json` – без вопросов, результат в JSON; см. [Интеграция с about:myfox](Интеграция-с-about-myfox).
 
 ## Windows
 
