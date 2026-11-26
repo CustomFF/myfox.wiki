@@ -3,7 +3,7 @@
 | `myfox browser [args]` | start Firefox; the arguments go to Firefox |
 | `myfox browser --myfox-restart` | restart Firefox, restoring windows and tabs; if it isn't running, start it |
 | `myfox refresh [--force]` | [update](Updating) the tweaks, the themes, the bookmarklet styling and MyFox |
-| `myfox reinstall [--beta]` | download Firefox again and re-apply the tweaks; [switch to beta](#switching-to-beta) |
+| `myfox reinstall [--beta] [--restart]` | download Firefox again and re-apply the tweaks; [switch to beta](#switching-to-beta) |
 | `myfox uninstall [--remove-profile] [--no-restore-sync]` | [uninstall](Uninstalling) MyFox |
 | `myfox command [on\|off] [--keep-backup] [--json]` | the [firefox shell command](The-firefox-shell-command) |
 | `myfox profile list\|new\|import\|apply\|use\|remove` | [profiles](Profiles): list, create, import, apply the tweaks, switch, delete |
@@ -31,7 +31,7 @@ printed, with the command to run with `-y`; exit code 1.
 
 ## Restrictions
 
-`reinstall` and `uninstall` don't run while Firefox is running; for `profile`, see
+`reinstall` and `uninstall` don't run while Firefox is running (`reinstall` can [close it itself](#reinstalling)); for `profile`, see
 [Profiles](Profiles#restrictions).
 
 ## Completion
@@ -62,6 +62,12 @@ MyFox's is left alone. `myfox uninstall` removes the scripts it put there.
 `myfox reinstall` replaces Firefox only once the new copy is fully downloaded, and applies the
 tweaks again. The profile is not changed. Until the replacement the reinstall can be cancelled
 (Cancel, Esc, closing the window, Ctrl+C with `-y`); the current Firefox then stays.
+
+With Firefox running, tick «Close Firefox for the reinstall and start it again afterwards», or run
+`myfox reinstall --restart` (MyFox 1.7.7 or newer, tweaks 160.2 or newer). Firefox stays open while the new copy
+downloads, closes just before the replacement and starts again at the end with its windows and tabs,
+also if the reinstall fails. If Firefox asks something on closing (unsent form, running downloads)
+and isn't closed within a minute, nothing is changed.
 
 ### Switching to beta
 
