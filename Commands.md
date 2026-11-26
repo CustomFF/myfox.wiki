@@ -3,7 +3,7 @@
 | `myfox browser [args]` | start Firefox; the arguments go to Firefox |
 | `myfox browser --myfox-restart` | restart Firefox, restoring windows and tabs; if it isn't running, start it |
 | `myfox refresh [--force]` | [update](Updating) the tweaks, the themes, the bookmarklet styling and MyFox |
-| `myfox reinstall` | download Firefox again and re-apply the tweaks |
+| `myfox reinstall [--beta]` | download Firefox again and re-apply the tweaks; [switch to beta](#switching-to-beta) |
 | `myfox uninstall [--remove-profile] [--no-restore-sync]` | [uninstall](Uninstalling) MyFox |
 | `myfox command [on\|off] [--keep-backup] [--json]` | the [firefox shell command](The-firefox-shell-command) |
 | `myfox profile list\|new\|import\|apply\|use\|remove` | [profiles](Profiles): list, create, import, apply the tweaks, switch, delete |
@@ -62,3 +62,13 @@ MyFox's is left alone. `myfox uninstall` removes the scripts it put there.
 `myfox reinstall` replaces Firefox only once the new copy is fully downloaded, and applies the
 tweaks again. The profile is not changed. Until the replacement the reinstall can be cancelled
 (Cancel, Esc, closing the window, Ctrl+C with `-y`); the current Firefox then stays.
+
+### Switching to beta
+
+A stable Firefox can be switched to Firefox Beta (MyFox 1.7.6 or newer): tick «Switch to Firefox
+Beta» in the reinstall window, or run `myfox reinstall --beta`. Firefox Beta is downloaded into the
+same folder; from then on it updates itself on the beta channel. The profile, the default browser
+and the file associations stay; the menu entry is named «Firefox Beta».
+
+There is no way back to stable: the beta is the newer Firefox, and once it has run the profile, the
+older stable one refuses to open it.

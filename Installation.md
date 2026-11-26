@@ -74,7 +74,7 @@ parameters and the command with `-y` are printed, exit code 1.
 | Folder | `~/.local/share/myfox/firefox`; Windows: `%LOCALAPPDATA%\myfox\firefox` | |
 | Profile | new | a profile related to MyFox, used as it is; «Import: …» another Firefox's profile; «Import from a folder…» |
 | Sync | leave in the old profile | only when importing a profile signed in to a Firefox account |
-| Channel | stable | stable or beta |
+| Channel | stable | stable or beta; stable can later [switch to beta](Commands#switching-to-beta) |
 | MyFox tweaks | yes | |
 | Theme | dark | dark or light; only with the tweaks |
 | DNS over HTTPS | yes | the tweaks turn it on (Cloudflare) at the profile's first start; only with the tweaks |
