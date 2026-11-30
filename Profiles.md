@@ -30,6 +30,19 @@ The ID is the first column of `myfox profile list`: the profile's folder name, w
 `flatpak:` in front for those Firefoxes. A profile's name works too if no other profile has it.
 Without an ID, the command asks which profile (with `-y` or without a terminal, it prints the list).
 
+## Examples
+
+```bash
+myfox profile list                         # the profiles and their IDs
+myfox profile new --name Work --use        # a new one; MyFox's Firefox opens it from now on
+myfox profile import snap:abcd1234.default # a copy of the snap Firefox's profile
+myfox profile import ~/old-profile --open  # from a folder; open it in a window of its own
+myfox profile import abcd1234.default --move   # move it instead of copying
+myfox profile use Work                     # switch; by name or ID
+myfox profile rename Work Home             # rename
+myfox profile remove Old                   # delete one MyFox created
+```
+
 ## Restrictions
 
 - Only switching the profile MyFox's Firefox opens (`use`, `--use`) waits until that Firefox is
