@@ -183,7 +183,7 @@ itself and is not touched. Asks nothing and runs with Firefox open. Prints one l
 | Field | Value |
 |---|---|
 | `updated` | what was updated: `track` is `tweaks`, `themes`, `bookmarklets` or `core`; `from` (`null` if there was none) and `to` as MyFox shows them (`160.0`, `1.2.2`; the themes and bookmarklets as a date, `2026-10-12 08:16`); empty if nothing was new |
-| `restart` | `true` if something other than MyFox itself was updated: Firefox reads it when it starts. MyFox doesn't restart Firefox |
+| `restart` | `true` if Firefox has to restart: something other than MyFox itself was updated, which Firefox reads when it starts, or (since 1.8.1) something was updated while a restart an earlier update needed is still due. `false` (since 1.8.1) also for tweaks whose every version newer than the installed one has `"restart": false` in `changelog.json`; with `--force` the tweaks always need one. MyFox doesn't restart Firefox |
 
 On an error: `{"error": "…"}`, exit code 1.
 

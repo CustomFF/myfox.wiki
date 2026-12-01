@@ -27,9 +27,12 @@ changes is on the `about:myfox#changelog` page in Firefox.
 
 ## Restart
 
-Updated tweaks apply after Firefox restarts. If Firefox is running, the update dialog has a
-"Restart Firefox to apply the update" checkbox (on by default; with `-y`, the restart happens).
-Windows and tabs are restored.
+Updated tweaks, themes and bookmarklet styling apply after Firefox restarts. If Firefox is running and
+the update needs a restart, the update dialog has a "Restart Firefox to apply the update" checkbox (on
+by default; with `-y`, the restart happens). Windows and tabs are restored.
+
+Since MyFox 1.8.1 the checkbox isn't shown if only MyFox itself is updated or the new tweaks apply
+without a restart. If you put a restart off, the next update offers it again, whatever it brings.
 
 To restart by hand: the "Restart" item in the shortcut's menu or `myfox browser --myfox-restart`.
 
